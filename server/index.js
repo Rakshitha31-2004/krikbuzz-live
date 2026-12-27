@@ -9,8 +9,9 @@ import { Server } from 'socket.io'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const dataFile = join(here, 'data', 'store.json')
+const clientDist = join(here, '..', 'client', 'dist')
 const port = Number(process.env.PORT || 3001)
-const clientOrigins = process.env.CLIENT_ORIGIN?.split(',') || ['http://localhost:5173', 'http://127.0.0.1:5173']
+const clientOrigins = process.env.CLIENT_ORIGIN?.split(',') || true
 const app = express()
 const httpServer = createServer(app)
 const io = new Server(httpServer, {
@@ -194,6 +195,14 @@ io.on('connection', (socket) => {
   socket.emit('match:snapshot', currentSnapshot())
   const missed = store.balls.filter((ball) => ball.sequence > after)
   if (after > 0 && missed.length) socket.emit('balls:catchup', missed)
+})
+
+app.use(express.static(clientDist))
+app.get('*', (req, res) => {
+  if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'API route not found.' })
+  res.sendFile(join(clientDist, 'index.html'), (error) => {
+    if (error && !res.headersSent) res.status(error.statusCode || 500).send('Frontend build is missing.')
+  })
 })
 
 httpServer.listen(port, () => {

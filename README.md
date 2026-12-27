@@ -18,7 +18,9 @@ Set `GEMINI_API_KEY` in the server environment to enable Gemini-powered match Q&
 
 ## Production checks
 
-From `client`: `npm run lint` and `npm run build`. For a two-service deployment, host the Node server on a persistent Node platform with a persistent disk and set `CLIENT_ORIGIN` to the deployed client origin. Deploy the Vite client as a static site and set `VITE_API_URL` to the server's public origin before building. Keep both services available for the submitted link. The JSON file store is suitable only for this small demo, not production-scale multi-instance use.
+From `client`, run `npm run lint` and `npm run build`. The repository includes `render.yaml` for a one-service demo deployment: in Render, choose **New → Blueprint**, connect this GitHub repository, and approve the `krikbuzz-live` service. Render reads the blueprint, builds the client, and starts the API/WebSocket server that also serves the client. The URL Render gives the service is the public live link.
+
+The blueprint uses Render's free plan for a quick demo. Free instances can sleep and their local file storage is not durable, so this is not a guarantee of always-on service or persistent data through restarts. For those requirements, use an always-on plan with a persistent disk or move the store to a managed database. Configure `GEMINI_API_KEY` in Render's environment settings if you want model-backed answers, moderation, and commentary; do not commit the key.
 
 ## Demo limitations
 

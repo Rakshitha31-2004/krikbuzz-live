@@ -3,7 +3,7 @@ import { io } from 'socket.io-client'
 import { Activity, Bot, Check, CircleHelp, MessageCircle, Send, Sparkles, Wifi, WifiOff } from 'lucide-react'
 import './LiveDemo.css'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:3001' : window.location.origin)
 const savedUser = () => {
   try { return JSON.parse(localStorage.getItem('krikbuzz-user') || 'null') } catch { return null }
 }

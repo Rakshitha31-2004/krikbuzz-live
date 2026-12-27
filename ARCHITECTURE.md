@@ -19,4 +19,4 @@
 
 ## Production caveats
 
-This is a time-boxed single-instance demo. The file store is not safe for multiple replicas and may be ephemeral on common free hosting. Use a persistent disk for evaluation availability; use a database, real authentication, rate limiting, and a licensed cricket feed before production. API keys stay server-side. The client must be built with `VITE_API_URL` set to the API's public URL, and the server must allow the deployed client origin using `CLIENT_ORIGIN`.
+The Render Blueprint builds the client and serves it from Express on the same origin as the API and Socket.IO endpoint. This is a time-boxed single-instance demo. The free hosting filesystem may be ephemeral and instances may sleep, so it does not guarantee durable storage or always-on availability. Use a persistent disk or managed database, real authentication, rate limiting, and a licensed cricket feed before production. Gemini API keys stay server-side.
